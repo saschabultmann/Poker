@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Poker lernen</title>
+<meta name="claude:search" content="Interactive German-language tutorial that teaches beginners the rules of Texas Hold'em poker, step by step, like a presentation. Tap through chapters on card values, hand rankings, blinds, betting, a full round, tournament rules and tips, with quizzes, a guided practice hand and a cheat sheet. Dark green felt table with large playing cards, made for mirroring a phone to a TV.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Poker lernen"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0a3b2b"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/* 1rem = 10 Einheiten einer 900er-Bühne; skaliert mit dem Bildschirm (iPhone quer, TV, Hochformat) */
+:root{color-scheme:dark;--bg:#0a3b2b;--felt:#13694a;--felt2:#0f573d;--deep:#062a1e;--ink:#f6faf5;--soft:#bfdccb;--gold:#ffd04d;--red:#d62839;--card:#fffdf8}
+html{height:100%;font-size:min(calc(100vh/90),calc(100vw/150));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports(height:1dvh){html{font-size:min(calc(100dvh/90),calc(100vw/150))}}
+@media(max-aspect-ratio:11/10){html{font-size:min(calc(100vw/76),calc(100vh/125))}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 3.6rem/1.35 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:7rem}p{margin:0}b{color:var(--gold);font-weight:700}
+button{font:700 3.2rem/1.1 Figtree,system-ui,sans-serif;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:.5rem solid var(--gold);outline-offset:.4rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;padding:3rem 6rem}
+.sl{margin:auto;width:100%;max-width:180rem;display:grid;gap:3.2rem;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(1.5rem)}}
+.two{grid-template-columns:1.25fr 1fr;gap:6rem;align-items:center}
+.col{display:grid;gap:2.8rem;align-content:center}
+.row{display:flex;gap:2rem;flex-wrap:wrap;align-items:center}.mid{justify-content:center}
+.small{font-size:2.9rem;color:var(--soft)}
+[data-s]{transition:opacity .4s,transform .4s}[data-s].off{opacity:0;visibility:hidden;transform:translateY(1.5rem)}
+[data-only].off{display:none}
+/* Karten */
+.c.rk{--w:9.4rem}.c{--w:11rem;width:var(--w);height:calc(var(--w)*1.4);border-radius:calc(var(--w)*.1);background:var(--card);color:#16211c;position:relative;flex:none;box-shadow:0 .5rem 0 rgba(3,24,17,.45);transition:opacity .3s,transform .3s;display:block}
+.c.r{color:var(--red)}
+.c i{position:absolute;left:9%;top:3%;font:700 calc(var(--w)*.5)/1 "Zilla Slab",Rockwell,serif;letter-spacing:-.05em}
+.c svg{position:absolute;right:9%;bottom:7%;width:56%;height:auto;fill:currentColor}
+.c.dim{opacity:.38}.c.hit{transform:translateY(-1.4rem);box-shadow:0 0 0 .6rem var(--gold),0 .8rem 0 .4rem rgba(3,24,17,.45)}
+.c.bk{background:repeating-linear-gradient(45deg,#a81e2e 0 .7rem,#c12b3c .7rem 1.4rem);border:calc(var(--w)*.07) solid var(--card)}
+.c.slot{background:none;box-shadow:none;border:.3rem dashed rgba(255,255,255,.28)}
+.c.new{animation:deal .5s backwards}@keyframes deal{from{opacity:0;transform:translateY(-9rem) rotate(-14deg)}}
+.big,.md{padding-top:1.4rem}.who.md{padding:0}.pr.md{padding:0}.big .c{--w:17rem}.md .c{--w:13rem}
+.chip{--k:#d62839;width:6rem;height:6rem;border-radius:50%;flex:none;display:inline-block;background:radial-gradient(circle,var(--k) 0 47%,#fff 48% 54%,transparent 55%),repeating-conic-gradient(from -11deg,#fff 0 22deg,var(--k) 22deg 60deg);box-shadow:0 .5rem 0 rgba(3,24,17,.5)}
+.panel{background:var(--felt);border-radius:2.4rem;padding:3rem 3.4rem}
+@media(max-aspect-ratio:11/10){main{padding:3rem 3.5rem}.two{grid-template-columns:minmax(0,1fr);gap:3.5rem}h2{font-size:6rem}.big .c{--w:12.2rem}.md .c{--w:11.5rem}.c.rk{--w:8.4rem}}
+/* Titel */
+.hero h1{font-size:15rem;letter-spacing:-.02em}.fan{position:relative;height:62rem}
+.fan .c{--w:22rem;position:absolute;left:calc(50% - 12.5rem);top:9rem;transform-origin:50% 135%;box-shadow:-.6rem .6rem 0 rgba(3,24,17,.35)}
+.fan .chip{position:absolute;width:13rem;height:13rem}
+.go{background:var(--gold);color:#1d1a08;border-radius:1.6rem;padding:2.4rem 5rem;font-size:4rem;justify-self:start}
+@media(max-aspect-ratio:11/10){.hero h1{font-size:12rem}.fan{height:50rem;order:-1}.fan .c{--w:19rem;left:calc(50% - 9.5rem)}}
+/* Rangliste */
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:2.9rem;font-weight:700}
+.ladder li{padding:.75rem 2rem;border-radius:1rem;color:#8fbda6}.ladder li.was{color:var(--ink);background:var(--felt2)}.ladder li.now{background:var(--gold);color:#1d1a08}
+.hands{grid-template-columns:1fr 42rem}
+.hands .txt{min-height:22rem;display:grid;gap:1.4rem;align-content:start}
+@media(max-aspect-ratio:11/10){.hands{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:1fr 1fr;font-size:2.7rem}}
+/* Tisch */
+.tbl{position:relative;height:66rem;width:100%}
+.tbl::before{content:"";position:absolute;inset:5% 7%;border-radius:50%/50%;border-radius:30rem;background:var(--felt);border:2.2rem solid #4a2a1c;box-shadow:inset 0 0 0 .5rem #0d4e37,0 1.4rem 0 var(--deep)}
+.tbl>*{position:absolute;transform:translate(-50%,-50%)}
+.seat{background:var(--deep);border:.4rem solid transparent;border-radius:1.6rem;padding:.8rem 1.8rem;text-align:center;font-weight:700;font-size:3rem;line-height:1.15;white-space:nowrap;transition:opacity .3s}
+.seat small{display:block;font-size:2.6rem;font-weight:600;color:var(--soft)}
+.seat.act{border-color:var(--gold)}.seat.out{opacity:.42}
+.bet{display:flex;align-items:center;gap:.8rem;font-weight:800;font-size:3.1rem;white-space:nowrap}.bet .chip{width:4rem;height:4rem}
+.btn{width:6.4rem;height:6.4rem;border-radius:50%;background:#fff;color:#16211c;font:700 4rem/6.2rem "Zilla Slab",serif;text-align:center;box-shadow:0 .5rem 0 rgba(3,24,17,.5);transition:left .6s,top .6s}
+.board{display:flex;gap:1rem}.board .c{--w:9.6rem}.pot{background:var(--deep);border-radius:9rem;padding:.6rem 2.4rem;font-weight:800;font-size:3.2rem;color:var(--gold);white-space:nowrap}
+.hole{display:flex;gap:.8rem}.hole .c{--w:9.6rem}.show .c{--w:8rem}
+@media(max-aspect-ratio:11/10){.tbl{height:54rem}.board .c{--w:7.6rem}.board{gap:.7rem}.hole .c{--w:8.4rem}.show .c{--w:6.8rem}.tbl::before{inset:5% 4%}}
+/* Quiz, Optionen */
+.opts{display:grid;gap:1.6rem}.opts:not(.h){grid-template-columns:1fr 1fr}.opts:not(.h) .opt:last-child:nth-child(odd){grid-column:1/-1}.opts.h{grid-template-columns:repeat(3,1fr)}
+.opt{background:var(--deep);border:.4rem solid #2f8361;border-radius:1.6rem;padding:2.2rem 2.4rem;text-align:left;min-height:10rem}.opts.h .opt{text-align:center}
+.opt.ok{background:var(--gold);border-color:var(--gold);color:#1d1a08}.opt.no{border-color:#ff8a8a;opacity:.75}.opt:disabled{cursor:default}
+.why{min-height:14rem}@media(max-aspect-ratio:11/10){.why{min-height:0}.opt{min-height:9rem;padding:1.6rem 2rem}}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:4rem;align-items:center;justify-items:center;text-align:center}
+.vs h3,.panel h3{font:700 4.2rem/1.1 "Zilla Slab",serif;margin:0}
+.who{display:grid;gap:2.8rem;justify-items:center}
+@media(max-aspect-ratio:11/10){.vs{grid-template-columns:1fr 1fr;gap:3rem}.vs .bd{grid-column:1/-1;order:-1}.vs .c{--w:11rem}}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.acts .panel{display:grid;gap:1.6rem;align-content:start}
+.acts dt{font:700 4.4rem/1.1 "Zilla Slab",serif;color:var(--gold)}.acts dd,.acts dl{margin:0}.acts dl{display:grid;gap:1.2rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}.three .panel{display:grid;gap:2rem;align-content:start}.three .c{--w:7.6rem}.three .row{gap:.8rem 2rem}.pr{display:flex;gap:.6rem}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem}.flow .panel{padding:2.6rem 2rem;display:grid;gap:1.8rem;align-content:start;justify-items:center;text-align:center;font-size:3rem}.flow .c{--w:7rem}.flow .pr{height:10rem}
+.lv{display:grid;grid-template-columns:20rem 1fr;gap:1.6rem 3rem;align-items:center;font-weight:700}.lv div{display:flex;align-items:center;gap:1.6rem;white-space:nowrap}.lv i{background:var(--gold);border-radius:1rem;height:5.6rem}
+.sp{display:grid;grid-template-columns:14rem 1fr;gap:1.4rem 2.4rem;align-items:center}.sp .bar{display:flex;gap:.6rem}.sp .bar span{padding:1.6rem 1rem;border-radius:1rem;text-align:center;font-weight:800;color:#1d1a08}.m{background:var(--gold)}.s{background:#9ad8ff}
+@media(max-aspect-ratio:11/10){.acts,.three{grid-template-columns:minmax(0,1fr);gap:2rem}.flow{grid-template-columns:minmax(0,1fr);gap:1.2rem}.flow .panel{grid-template-columns:20rem 22rem 1fr;padding:1.6rem 2rem;align-items:center;justify-items:start;text-align:left}.flow .c{--w:6.6rem}}
+/* Spickzettel */
+.sheet{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:1.2rem 5rem}
+.sheet>div{display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center}.sheet .pr{gap:.5rem}.sheet .c{--w:6.6rem;box-shadow:none}.sheet strong{display:block;font-size:3.3rem;line-height:1.1}.sheet span:not(.c){font-size:2.6rem;color:var(--soft);line-height:1.2;display:block}
+@media(max-aspect-ratio:11/10){.sheet{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}}
+dialog{border:0;padding:4rem 5rem;width:94%;max-width:176rem;max-height:96%;background:var(--felt2);color:inherit;border-radius:3rem}dialog::backdrop{background:rgba(3,20,14,.8)}
+dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.4rem}dialog header button{background:var(--deep);border-radius:1.4rem;padding:2.4rem 3.4rem}
+/* Leiste */
+nav{flex:none;display:flex;gap:1.6rem;align-items:center;background:var(--deep);padding:1rem 2.4rem}
+nav>button{height:9.6rem;border-radius:1.5rem;padding:0 3.4rem;flex:none}
+#prev{background:var(--felt2)}#next{background:var(--gold);color:#1d1a08;min-width:22rem}nav button:disabled{opacity:.35;cursor:default}
+#chs{flex:1;display:flex;gap:.8rem}#chs button{flex:1;height:9.6rem;font-size:2.4rem;font-weight:600;color:#9cc7b1;padding:0}#chs button span{display:block;margin-top:.9rem}
+#chs button::before{content:"";display:block;height:1rem;border-radius:1rem;background:linear-gradient(90deg,var(--gold) var(--p,0%),#1f5b44 var(--p,0%))}#chs .now{color:var(--ink)}
+@media(max-aspect-ratio:11/10){nav{flex-wrap:wrap;gap:1rem;padding:1rem 2rem 1.6rem}#chs{order:-1;flex-basis:100%}#chs button{height:5.6rem}#chs span{display:none!important}#chs button::before{margin:2rem 0}nav>button{flex:1;padding:0 1rem}#next{min-width:0}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="h" viewBox="0 0 100 100"><path d="M50 92C20 66 6 50 6 31 6 17 16 8 28 8c10 0 18 6 22 15C54 14 62 8 72 8c12 0 22 9 22 23 0 19-14 35-44 61z"/></symbol>
+<symbol id="d" viewBox="0 0 100 100"><path d="M50 4 86 50 50 96 14 50z"/></symbol>
+<symbol id="s" viewBox="0 0 100 100"><path d="M50 5C62 24 92 40 92 60c0 12-9 20-20 20-8 0-14-3-18-9 1 11 5 18 12 24H34c7-6 11-13 12-24-4 6-10 9-18 9C17 80 8 72 8 60 8 40 38 24 50 5z"/></symbol>
+<symbol id="c" viewBox="0 0 100 100"><path d="M50 5a21 21 0 0 1 17 33 21 21 0 1 1-13 33c1 11 5 18 12 24H34c7-6 11-13 12-24a21 21 0 1 1-13-33A21 21 0 0 1 50 5z"/></symbol>
+</defs></svg>
+<main id="main"></main>
+<nav aria-label="Navigation"><button id="prev">Zurück</button><div id="chs"></div><button id="cheat">Spickzettel</button><button id="next">Weiter</button></nav>
+<dialog id="dlg" aria-labelledby="dt"><header><h2 id="dt">Spickzettel</h2><button id="dx">Schließen</button></header><div class="sheet" id="ds"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('de-DE');
+const suit={h:'Herz',d:'Karo',s:'Pik',c:'Kreuz'},rn={T:'10',J:'Bube',Q:'Dame',K:'König',A:'Ass'};
+// Karte: 'Ah' = Herz-Ass. '' = leerer Platz, '?' = verdeckt
+const C=(k,x='')=>!k?'<span class="c slot"></span>':k=='?'?`<span class="c bk ${x}"></span>`:`<span class="c ${'hd'.includes(k[1])?'r':''} ${x}" role="img" aria-label="${suit[k[1]]} ${rn[k[0]]||k[0]}"><i>${k[0]=='T'?'10':k[0]}</i><svg viewBox="0 0 100 100"><use href="#${k[1]}"/></svg></span>`;
+const cs=(s,hit)=>s.split(' ').map(k=>C(k,hit==null?'':hit.split(' ').includes(k)?'hit':'dim')).join('');
+const chip=(k='#d62839')=>`<span class="chip" style="--k:${k}"></span>`;
+
+const HANDS=[
+['High Card','Höchste Karte','Ac Jd 8s 5h 3c','Ac','Nichts passt zusammen. Dann zählt nur deine höchste Karte.'],
+['One Pair','Ein Paar','Qh Qs 9d 6c 3h','Qh Qs','Zwei Karten mit dem gleichen Wert. Das passiert sehr oft.'],
+['Two Pair','Zwei Paare','Jd Jc 7h 7s Ad','Jd Jc 7h 7s','Zwei verschiedene Paare. Zuerst zählt das höhere Paar.'],
+['Three of a Kind','Drilling','8h 8c 8d Ks 4c','8h 8c 8d','Drei Karten mit dem gleichen Wert.'],
+['Straight','Straße','5c 6h 7s 8d 9c','5c 6h 7s 8d 9c','Fünf Werte in Folge, die Farbe ist egal. Das Ass geht ganz oben oder ganz unten (A 2 3 4 5).'],
+['Flush','Fünf in einer Farbe','Kh Jh 8h 6h 2h','Kh Jh 8h 6h 2h','Fünf Karten mit demselben Symbol, zum Beispiel fünfmal Herz. Die Reihenfolge ist egal.'],
+['Full House','Drilling + Paar','Ts Td Tc 4h 4s','Ts Td Tc 4h 4s','Ein Drilling und ein Paar zusammen. Zuerst zählt der höhere Drilling.'],
+['Four of a Kind','Vierling','9s 9h 9d 9c Kd','9s 9h 9d 9c','Alle vier Karten mit dem gleichen Wert. Extrem stark.'],
+['Straight Flush','Straße in einer Farbe','5s 6s 7s 8s 9s','5s 6s 7s 8s 9s','Fünf in Folge und alle mit demselben Symbol.'],
+['Royal Flush','Die beste Hand','Th Jh Qh Kh Ah','Th Jh Qh Kh Ah','10 bis Ass in einer Farbe. Unschlagbar, und die meisten sehen sie nie live.']];
+const sheet=[...HANDS].reverse().map(h=>`<div><div class="pr">${cs(h[2],h[3]).replace(/ hit/g,'')}</div><div><strong>${h[0]}</strong><span>${h[1]}</span></div></div>`).join('');
+
+// Pokertisch. Plätze im Uhrzeigersinn, Platz 0 = Du (unten)
+const N=['Du','Henning','Sascha','Nils','Alex','Mona'];
+const P=[[38,93],[10,74],[10,25],[50,5],[90,25],[90,74]],B=[[38,77],[29,69],[29,27],[50,19],[73,27],[73,69]],D=[[22,90],[21,86],[21,12],[63,8],[79,12],[79,86]];
+const at=(p,c,h)=>`<div class="${c}" style="left:${p[0]}%;top:${p[1]}%">${h}</div>`;
+let shown=0;
+function table(t){
+ const col=['#d62839','#2f6fd0','#8a4fd0','#e07b1f','#168f8f','#444'];
+ let o='';
+ N.forEach((n,i)=>{const out=t.out?.includes(i);
+  o+=at(P[i],`seat ${t.act==i?'act':''} ${out?'out':''}`,`${n}<small>${t.tag?.[i]||(out?'Fold':t.st?fmt(t.st[i]??5000):'')||'&nbsp;'}</small>`);
+  if(t.bet?.[i])o+=at(B[i],'bet',chip(col[i])+fmt(t.bet[i]));
+  if(t.reveal?.[i])o+=at([B[i][0]<50?30:70,20],'hole show',cs(t.reveal[i]));});
+ if(t.d!=null)o+=at(D[t.d],'btn','D');
+ if(t.board!=null){const b=t.board?t.board.split(' '):[];
+  o+=at([50,43],'board',[0,1,2,3,4].map(i=>b[i]?C(b[i],(t.hit?(t.hit.split(' ').includes(b[i])?'hit':'dim'):'')+(i>=shown?' new':'')):C('')).join(''));shown=b.length}
+ if(t.pot)o+=at([50,61],'pot','Pot '+fmt(t.pot));
+ if(t.me)o+=at([61,87],'hole',cs(t.me,t.hit));
+ return `<div class="tbl">${o}</div>`}
+const tslide=(title,t,say)=>`<div class="sl two">${table(t)}<div class="col"><h2>${title}</h2>${say}</div></div>`;
+
+let ans={};
+const opts=(id,q,h)=>{const a=ans[id];return `<div class="opts ${h?'h':''}">${q.o.map((o,i)=>`<button class="opt ${a==null?'':i==q.r?'ok':i==a?'no':''}" data-a="${i}" ${a==null?'':'disabled'}>${o}</button>`).join('')}</div><p class="why" aria-live="polite">${a==null?'':(a==q.r?'<b>Richtig!</b> ':id[0]=='p'?'':'<b>Nicht ganz.</b> ')+(Array.isArray(q.w)?q.w[a]:q.w)}</p>`};
+const duel=(bd,a,b,hit)=>`<div class="vs"><div class="who md"><h3>Du</h3><div class="row mid">${cs(a,hit)}</div></div><div class="who bd"><h3>Board</h3><div class="row mid" style="flex-wrap:nowrap;gap:1.2rem">${cs(bd,hit)}</div></div><div class="who md"><h3>Henning</h3><div class="row mid">${cs(b,hit)}</div></div></div>`;
+const quiz=(ch,id,bd,a,b,r,hit,w)=>({ch,id,q:()=>({r}),v:()=>`<div class="sl"><h2>Quiz: Wer gewinnt?</h2>${duel(bd,a,b,ans[id]==null?null:hit)}${opts(id,{o:['Du','Henning','Split Pot'],r,w},1)}</div>`});
+const ask=(ch,id,title,txt,o,r,w,t)=>({ch,id,q:()=>({r}),v:()=>`<div class="sl two">${table(t)}<div class="col"><h2>${title}</h2><p>${txt}</p>${opts(id,{o,r,w})}</div></div>`});
+
+// Beispielrunde: Dealer Alex, SB Mona, BB Du
+const live=[
+['Preflop',{d:4,board:'',bet:{5:25,0:50},st:{5:4975,0:4950},me:'Kc 7d',act:1},'Mona zahlt den Small Blind, du den Big Blind. Alle bekommen <b>zwei Hole Cards</b>. Henning sitzt links vom Big Blind und fängt an.'],
+['Preflop',{d:4,board:'',bet:{5:25,0:50,2:50},st:{5:4975,0:4950,2:4950},me:'Kc 7d',act:0,out:[1,3,4,5]},'Sascha macht <b>Call</b>. Henning, Nils, Alex und Mona machen <b>Fold</b>. Du hast deine 50 schon bezahlt und sagst <b>Check</b>.'],
+['Flop',{d:4,board:'Kh 9c 4d',pot:125,st:{5:4975,0:4950,2:4950},me:'Kc 7d',act:0,out:[1,3,4,5]},'Alle Einsätze wandern in den Pot. <b>Drei Karten</b> werden aufgedeckt. Du hast jetzt ein Paar Könige!'],
+['Flop',{d:4,board:'Kh 9c 4d',pot:125,bet:{0:75,2:75},st:{5:4975,0:4875,2:4875},me:'Kc 7d',out:[1,3,4,5]},'Du machst eine <b>Bet</b> von 75, Sascha macht <b>Call</b>. Beide haben gleich viel gesetzt, also ist die Setzrunde vorbei.'],
+['Turn',{d:4,board:'Kh 9c 4d 7s',pot:275,bet:{0:150,2:150},st:{5:4975,0:4725,2:4725},me:'Kc 7d',out:[1,3,4,5]},'Die <b>vierte Karte</b>: eine 7. Du hast Two Pair. Du setzt 150, Sascha macht Call.'],
+['River',{d:4,board:'Kh 9c 4d 7s 2h',pot:575,st:{5:4975,0:4725,2:4725},me:'Kc 7d',out:[1,3,4,5]},'Die <b>fünfte und letzte Karte</b>. Ihr macht beide <b>Check</b>, keiner setzt mehr etwas.'],
+['Showdown',{d:4,board:'Kh 9c 4d 7s 2h',pot:575,st:{5:4975,0:4725,2:4725},me:'Kc 7d',reveal:{2:'Ks Jd'},hit:'Kc 7d Kh 7s 9c',out:[1,3,4,5]},'Karten aufdecken! Sascha hat ein Paar Könige, du hast <b>Two Pair</b>. Der Pot mit 575 Chips gehört dir.']];
+
+// Übungshand: Dealer Du, SB Henning, BB Sascha
+const prac=[
+{h:'Deine erste Hand',t:{d:0,board:'',bet:{1:25,2:50,4:50},st:{1:4975,2:4950,4:4950},me:'Ah Qh',act:0,out:[3,5]},s:'Du bist Dealer. Nils macht Fold, Alex Call, Mona Fold. Du hast Ass und Dame in Herz. Was machst du?',
+ o:['Fold','Call 50','Raise auf 200'],r:2,w:['Dafür ist die Hand viel zu gut. Mit Ass und Dame darfst du ruhig erhöhen.','Erlaubt und okay. Besser ist ein Raise: Deine Hand ist stark, und du vertreibst schwache Hände.','Starke Hand, gute Position. So baust du den Pot auf.']},
+{h:'Flop',t:{d:0,board:'Qs 8h 3h',pot:475,st:{0:4800,1:4975,2:4950,4:4800},me:'Ah Qh',act:0,out:[1,2,3,5]},s:'Dein Raise steht. Nur Alex geht mit, und jetzt kommt von Alex ein Check. Du hast ein Paar Damen. Und nun?',
+ o:['Check','Call','Bet 250'],r:2,w:['Erlaubt, aber etwas schüchtern. Du liegst wahrscheinlich vorne, also lass Alex bezahlen.','Call geht hier gar nicht, denn es hat noch niemand gesetzt. Möglich sind Check oder Bet.','Du liegst wahrscheinlich vorne. Und mit noch einem Herz hättest du sogar einen Flush.']},
+{h:'Turn',t:{d:0,board:'Qs 8h 3h Kd',pot:975,bet:{4:400},st:{0:4550,1:4975,2:4950,4:4150},me:'Ah Qh',act:0,out:[1,2,3,5]},s:'Alex hat deine 250 bezahlt. Jetzt kommt ein König, und plötzlich kommt eine Bet von 400. Was machst du?',
+ o:['Check','Call 400','Fold'],r:1,w:['Check geht nicht mehr, sobald jemand gesetzt hat. Jetzt gibt es nur Call, Raise oder Fold.','Vielleicht hat Alex den König. Aber jedes weitere Herz gibt dir einen Flush, und der Pot ist groß.','Verständlich, aber zu vorsichtig. Du hast ein Paar, und jedes Herz gibt dir einen Flush.']},
+{h:'River',t:{d:0,board:'Qs 8h 3h Kd 5h',pot:1775,bet:{4:600},st:{0:4150,1:4975,2:4950,4:3550},me:'Ah Qh',act:0,out:[1,2,3,5]},s:'Du hast bezahlt, und da ist das Herz! Alex setzt 600. Was machst du?',
+ o:['Fold','Call 600','Raise auf 1.800'],r:2,w:['Bloß nicht! Du hast einen Flush mit Ass. Hier kann dich niemand mehr schlagen.','Damit gewinnst du sicher, aber es geht mehr. Bei diesem Board ist deine Hand unschlagbar.','Ein Flush mit Ass ist hier unschlagbar. Also hol so viele Chips wie möglich.']},
+{h:'Gewonnen!',t:{d:0,board:'Qs 8h 3h Kd 5h',pot:5375,st:{0:2350,1:4975,2:4950,4:2350},me:'Ah Qh',reveal:{4:'Kc Qd'},hit:'Ah Qh 8h 3h 5h',out:[1,2,3,5]},s:'Alex bezahlt deinen Raise und zeigt Two Pair. Dein <b>Flush</b> ist besser. Du gewinnst 5.375 Chips und hast jetzt 7.725.'}];
+
+const S=[
+{ch:'Ziel',v:()=>`<div class="sl two hero"><div class="col"><h1>Poker lernen</h1><p style="font-size:4.4rem">Texas Hold'em, Schritt für Schritt.</p><button class="go" data-go>Los geht's</button></div><div class="fan">${'Th Jh Qh Kh Ah'.split(' ').map((k,i)=>C(k).replace('<span class="c',`<span style="transform:translateX(${(i-2)*3.6}rem) rotate(${(i-2)*13}deg)" class="c`)).join('')}<span class="chip" style="left:6%;bottom:0"></span><span class="chip" style="--k:#1c1c22;left:21%;bottom:-1rem"></span><span class="chip" style="--k:#2f6fd0;right:8%;bottom:1rem"></span></div></div>`},
+{ch:'Ziel',n:3,v:()=>`<div class="sl"><h2>Es geht immer um den Pot</h2><div class="row">${chip()}${chip('#2f6fd0')}${chip('#1c1c22')}<p style="flex:1">Alle Einsätze landen in der Mitte, im <b>Pot</b>. Pro Runde gewinnt ihn normalerweise eine Person. Dafür gibt es zwei Wege:</p></div><div class="acts"><div class="panel" data-s="1"><div class="pr md">${cs('As Ad')}</div><h3>Beste Hand</h3><p>Am Ende werden die Karten aufgedeckt. Die beste Kombination gewinnt.</p></div><div class="panel" data-s="2"><div class="pr md">${C('?')+C('?')}</div><h3>Alle anderen steigen aus</h3><p>Dann gewinnst du sofort und musst deine Karten nicht zeigen. Deshalb klappt auch <b>Bluffen</b>.</p></div></div></div>`},
+{ch:'Karten',n:3,v:()=>`<div class="sl"><h2>Die Karten von niedrig bis hoch</h2><div class="row" style="gap:1rem">${cs('2s 3h 4c 5d 6s 7h 8c 9d Ts Jh Qc Kd As').replace(/class="c/g,'class="rk c')}</div><p data-s="1"><b>J</b> ist der Bube, <b>Q</b> die Dame, <b>K</b> der König und <b>A</b> das Ass. Das Ass ist die höchste Karte.</p><div class="row" data-s="2">${cs('Ah Ad As Ac').replace(/class="c/g,'class="rk c')}<p style="flex:1;min-width:40rem">Herz, Karo, Pik und Kreuz sind <b>alle gleich viel wert</b>. Keine Farbe schlägt eine andere.</p></div></div>`},
+{ch:'Karten',n:4,v:s=>{const hit=s==3?'Ah Kd Ac Kh 9s':null;return `<div class="sl"><h2>Zwei für dich, fünf für alle</h2><div class="row" style="gap:3rem 7rem"><div class="col" style="gap:1.6rem"><div class="row md" style="gap:1.2rem">${cs('Ah Kd',hit)}</div><p>Deine Hole Cards</p></div><div class="col ${s<1?'off':''}" data-s="1" style="gap:1.6rem"><div class="row md" style="gap:1.2rem;flex-wrap:nowrap">${cs('Ac 9s 4d Kh 2c',hit)}</div><p>Das Board: Community Cards für alle</p></div></div><div class="panel" style="min-height:17rem"><p>${['Du bekommst <b>zwei verdeckte Karten</b>. Nur du darfst sie sehen.','In der Mitte liegen am Ende <b>fünf offene Karten</b>. Alle am Tisch dürfen sie benutzen.','Aus diesen sieben Karten zählen <b>deine besten fünf</b>. Du kannst beide, eine oder keine deiner eigenen Karten verwenden.','Hier sind das zwei Asse und zwei Könige, also <b>Two Pair</b>. Eine Hand hat immer fünf Karten, deshalb füllt die 9 als höchste übrige Karte auf.'][s]}</p></div></div>`}},
+{ch:'Hände',n:10,v:s=>{const h=HANDS[s];return `<div class="sl hands"><div class="col"><h2>${h[0]}</h2><div class="row big" style="flex-wrap:nowrap;gap:1.6rem">${cs(h[2],h[3])}</div><div class="txt"><p style="font-size:4.4rem"><b>${h[1]}</b></p><p>${h[4]}</p></div></div><ol class="ladder" reversed>${HANDS.map((x,i)=>`<li class="${i==s?'now':i<s?'was':''}">${x[0]}</li>`).reverse().join('')}</ol></div>`}},
+{ch:'Hände',n:2,v:s=>`<div class="sl"><h2>Gleiche Hand? Der Kicker entscheidet</h2>${duel('Ad 9c 7s 4h 2d','Ah Kd','As Jc',s?'Ah As Ad Kd Jc':null)}<div class="panel" style="min-height:17rem"><p>${s?'Die nächsthöhere Karte entscheidet: der <b>Kicker</b>. Dein König schlägt Hennings Buben. <b>Du gewinnst.</b>':'Ihr habt beide ein Paar Asse. Und jetzt?'}</p></div></div>`},
+{ch:'Hände',n:2,v:s=>`<div class="sl"><h2>${s?'Split Pot: Alles ist gleich':'Gleiches Paar, gleicher Kicker'}</h2>${duel('Kh 9c 6d 4s 2h','Ks Qd','Kd Qc',s?'Kh Ks Kd Qd Qc 9c 6d':null)}<div class="panel" style="min-height:17rem"><p>${s?'Ihr habt beide ein Paar Könige, und beide Kicker sind eine Dame. Auch die 9 und die 6 vom Board zählen für beide. Alles gleich, also wird der Pot <b>geteilt</b>. Bei 600 Chips bekommt jeder 300.':'Ihr habt beide einen König und eine Dame auf der Hand. Ein König liegt auf dem Board. Wer gewinnt?'}</p></div></div>`},
+{ch:'Hände',n:2,v:s=>`<div class="sl"><h2>${s?'Split Pot: Das Board gewinnt':'Schlägt dein Paar das Board?'}</h2>${duel('Tc Jd Qs Kh Ad','4c 4h','9s 2d',s?'Tc Jd Qs Kh Ad':null)}<div class="panel" style="min-height:17rem"><p>${s?'Die beste Hand liegt komplett auf dem Board: eine Straight bis zum Ass. Ihr habt also beide dieselbe Hand, und der Pot wird wieder <b>geteilt</b>.':'Du hast ein Paar Vieren, Henning hat nur 9 und 2. Gewinnst du?'}</p></div></div>`},
+quiz('Hände','q1','Kc 8d 8s 5h 2c','Ks Qd','8h 7c',1,'8d 8s 8h','Du hast Two Pair mit Königen und Achten. Henning hat drei Achten, also Three of a Kind. Das ist höher.'),
+quiz('Hände','q2','Ah Th 6h 3c Qs','9h 2h','Kd Jc',0,'Ah Th 6h 9h 2h','Du hast fünfmal Herz, also einen Flush. Henning hat eine Straight von 10 bis Ass. Flush schlägt Straight.'),
+quiz('Hände','q3','Jd 7c 4s 9h 2s','Jh Tc','Js Kd',1,'Jd Jh Js Kd Tc','Beide haben ein Paar Buben. Hennings Kicker ist der König, deiner nur die 10.'),
+quiz('Hände','q7','Kc Kd 7h 7s 9c','6h 3d','5c 4s',2,'Kc Kd 7h 7s 9c','Eure eigenen Karten sind alle niedriger als die 9 auf dem Board. Ihr spielt also beide zwei Könige, zwei Siebenen und die 9: Split Pot.'),
+{ch:'Tisch',n:5,v:s=>{const mv=s==4,d=mv?1:0,b=mv?{2:25,3:50}:{1:s>0?25:0,2:s>1?50:0};
+ const tag=mv?{1:'Dealer',2:'Small Blind',3:'Big Blind'}:{0:'Dealer',...(s>0&&{1:'Small Blind'}),...(s>1&&{2:'Big Blind'})};
+ return tslide(['Der Dealer Button','Small Blind','Big Blind','Wer fängt an?','Nächste Runde'][s],{d,bet:b,tag,act:s==3?3:-1},`<p>${['Der <b>Dealer Button</b> zeigt, wer in dieser Runde Dealer ist. Gespielt wird immer im Uhrzeigersinn.','Links vom Dealer sitzt der <b>Small Blind</b>. Er muss einen kleinen Einsatz zahlen, bevor es Karten gibt. Bei uns 25.','Daneben sitzt der <b>Big Blind</b>. Er zahlt das Doppelte, also 50. So liegt immer etwas im Pot, um das man spielt.','Vor dem Flop beginnt, wer <b>links vom Big Blind</b> sitzt. Hier ist das Nils. Ab dem Flop beginnt die erste Person links vom Dealer, die noch dabei ist.','Der Button wandert einen Platz weiter, und die Blinds wandern mit. So zahlt <b>jeder reihum</b>.'][s]}</p>`)}},
+{ch:'Aktion',n:3,v:()=>`<div class="sl"><h2>Was du tun kannst, wenn du dran bist</h2><div class="acts"><div class="panel"><h3>Noch niemand hat gesetzt</h3><dl><div><dt>Check</dt><dd>Nichts setzen und weitergeben.</dd></div><div><dt>Bet</dt><dd>Als Erste setzen.</dd></div></dl></div><div class="panel" data-s="1"><h3>Jemand hat gesetzt</h3><dl><div><dt>Fold</dt><dd>Karten weglegen, aussteigen.</dd></div><div><dt>Call</dt><dd>Mitgehen: gleich viel zahlen.</dd></div><div><dt>Raise</dt><dd>Den Einsatz erhöhen.</dd></div></dl></div></div><p data-s="2"><b>All-in</b> heißt: Du setzt alle deine Chips. Das geht immer, auch wenn sie für einen Call nicht reichen.</p></div>`},
+{ch:'Aktion',n:3,v:()=>`<div class="sl"><h2>Wie viel darf man setzen?</h2><div class="three"><div class="panel"><h3>Bet</h3><p>Mindestens so viel wie der <b>Big Blind</b>, also 50. Nach oben gibt es bei No Limit keine Grenze.</p></div><div class="panel" data-s="1"><h3>Raise</h3><p>Mindestens noch einmal um denselben Betrag erhöhen. Henning setzt 100, also mindestens <b>auf 200</b>.</p></div><div class="panel" data-s="2"><h3>Ende der Setzrunde</h3><p>Sobald alle dran waren und jeder, der noch dabei ist, <b>gleich viel</b> gesetzt hat oder All-in ist.</p></div></div></div>`},
+ask('Aktion','q4','Quiz: Was geht nicht?','Henning macht eine Bet von 100. Du bist dran. Was darfst du <b>nicht</b>?',['Call','Check','Raise','Fold'],1,'Check geht nur, solange niemand gesetzt hat. Jetzt musst du bezahlen, erhöhen oder aussteigen.',{d:4,board:'9s 6d 2c',pot:200,bet:{1:100},st:{1:4850,0:4950},act:0,out:[2,3,4,5]}),
+ask('Aktion','q5','Quiz: Big Blind','Du bist Big Blind und hast 50 bezahlt. Alex macht nur Call, alle anderen Fold. Musst du noch etwas zahlen?',['Ja, noch mal 50','Nein, ich darf Check sagen'],1,'Dein Blind zählt schon als Einsatz. Du kannst kostenlos weiterspielen oder mit einem Raise erhöhen.',{d:4,board:'',bet:{5:25,0:50,4:50},st:{5:4975,0:4950,4:4950},act:0,out:[1,2,3,5]}),
+{ch:'Runde',n:live.length,v:s=>tslide(live[s][0],live[s][1],`<p>${live[s][2]}</p>${s==0?'<p class="small">So läuft eine ganze Runde ab.</p>':''}`)},
+{ch:'Runde',v:()=>`<div class="sl"><h2>Jede Runde läuft gleich ab</h2><div class="flow">${[['Preflop',C('?')+C('?'),'2 Karten für jeden'],['Flop',cs('Kh 9c 4d').replace(/class="c/g,'style="--w:6rem" class="c'),'3 offene Karten'],['Turn',cs('7s'),'4. Karte'],['River',cs('2h'),'5. Karte'],['Showdown',cs('Kc 7d'),'Aufdecken']].map(x=>`<div class="panel"><h3>${x[0]}</h3><div class="pr">${x[1]}</div><p>${x[2]}</p></div>`).join('')}</div><p>Nach Preflop, Flop, Turn und River wird jeweils <b>reihum gesetzt</b>.</p><p class="small">Vor Flop, Turn und River legt der Dealer eine Karte verdeckt weg. Das ist die Burn Card.</p></div>`},
+{ch:'Turnier',n:3,v:()=>`<div class="sl two"><div class="col"><h2>Im Turnier steigen die Blinds</h2><div class="lv">${[['25 / 50',100,'100 Big Blinds'],['50 / 100',50,'50 Big Blinds'],['100 / 200',25,'25 Big Blinds'],['200 / 400',12.5,'12,5 Big Blinds']].map(x=>`<span>${x[0]}</span><div><i style="width:${x[1]*.55}%"></i>${x[2]}</div>`).join('')}</div><p class="small">So viel sind 5.000 Chips bei jedem Level noch wert. Das sind Beispielwerte, der Gastgeber legt sie fest.</p></div><div class="col"><p>Alle starten mit gleich vielen Chips. Nach einer festen Zeit werden die Blinds höher, und <b>Abwarten wird teuer</b>.</p><p data-s="1"><b>Kein Rebuy:</b> Wer keine Chips mehr hat, ist raus. Wer am Ende alle Chips hat, gewinnt.</p><p data-s="2">Sind nur noch zwei übrig, heißt das <b>Heads-up</b>. Dann ist der Dealer auch der Small Blind.</p></div></div>`},
+{ch:'Turnier',n:3,v:()=>`<div class="sl two"><div class="col"><h2>All-in und Side Pot</h2><div class="sp">${['Nils','Sascha','Du'].map((n,i)=>`<strong>${n}</strong><div class="bar"><span class="m" style="width:32%">500</span>${i?'<span class="s" style="flex:1" data-s="1">1.500</span>':''}</div>`).join('')}</div><div class="row"><p><b>Main Pot 1.500</b></p><p data-s="1" style="color:#9ad8ff;font-weight:700">Side Pot 3.000</p></div></div><div class="col"><p>Nils hat nur noch 500 Chips und geht <b>All-in</b>. Du und Sascha setzt jeweils 2.000.</p><p data-s="1">Um den <b>Main Pot</b> spielen alle drei. Was darüber hinausgeht, kommt in den <b>Side Pot</b>. Den können nur du und Sascha gewinnen.</p><p data-s="2">Merksatz: Du kannst von jedem Gegner nur so viel gewinnen, wie du <b>selbst gesetzt</b> hast.</p></div></div>`},
+{ch:'Turnier',id:'q6',q:()=>1,v:()=>`<div class="sl"><h2>Quiz: Was bekommt Nils?</h2><p>Nils ist mit 500 All-in, du und Sascha habt je 2.000 gesetzt. Nils hat die beste Hand. Wie viel gewinnt er?</p>${opts('q6',{o:['500','1.500','4.500'],r:1,w:'Nils bekommt den Main Pot: dreimal 500, also 1.500. Den Side Pot mit 3.000 gewinnt die bessere Hand von dir und Sascha.'},1)}</div>`},
+{ch:'Tipps',n:3,v:()=>{const pr=a=>a.split(',').map(x=>`<div class="pr">${cs(x)}</div>`).join('');return `<div class="sl"><h2>Welche Karten soll ich spielen?</h2><div class="three"><div class="panel"><h3>Sehr stark: Raise</h3><div class="row">${pr('As Ah,Kd Kc,Qh Qs,Ad Ks')}</div></div><div class="panel" data-s="1"><h3>Gut: meistens spielen</h3><div class="row">${pr('Ts Td,8h 8c,Ah Jh,Kc Qc')}</div></div><div class="panel" data-s="2"><h3>Schwach: Fold</h3><div class="row">${pr('7d 2s,9c 4h,Jd 3c,8s 2d')}</div></div></div><p data-s="2">Im Zweifel <b>Fold</b>. Gute Spieler legen die meisten Hände direkt weg.</p></div>`}},
+{ch:'Tipps',n:2,v:()=>`<div class="sl"><h2>So wirkst du wie ein Profi</h2><div class="acts"><div class="panel"><h3>Clever spielen</h3><p>Wer <b>später dran</b> ist, sieht zuerst, was die anderen machen. Spiel auf späten Plätzen mehr Hände als auf frühen.</p><p>Jemand setzt plötzlich sehr viel? Dann hat er oft wirklich etwas.</p></div><div class="panel" data-s="1"><h3>Gutes Benehmen</h3><p>Warte, bis du <b>dran bist</b>.</p><p>Sag deine Aktion laut, zum Beispiel „Raise auf 200“, und schieb die Chips <b>auf einmal</b> in die Mitte.</p><p>Verrate nichts über deine Karten, auch nicht nach einem Fold.</p></div></div></div>`},
+...prac.map((p,i)=>({ch:'Üben',id:p.o&&'p'+i,q:p.o&&(()=>1),v:()=>tslide(p.h,p.t,`<p>${p.s}</p>${p.o?opts('p'+i,p):''}`)})),
+{ch:'Üben',last:1,v:()=>`<div class="sl"><h2>Du bist bereit! Die Hände von stark nach schwach</h2><div class="sheet">${sheet}</div></div>`}];
+
+$('ds').innerHTML=sheet;
+const CH=[...new Set(S.map(x=>x.ch))];
+$('chs').innerHTML=CH.map((c,i)=>`<button data-c="${i}" aria-label="Kapitel ${c}"><span>${c}</span></button>`).join('');
+let i=0,s=0,was=-1;
+const locked=()=>S[i].q&&ans[S[i].id]==null;
+function draw(){
+ const x=S[i];if(was!=i)shown=0;
+ $('main').innerHTML=x.v(s);const el=$('main').firstElementChild;
+ if(was==i)el.style.animation='none';else $('main').scrollTop=0;
+ el.querySelectorAll('[data-s]').forEach(e=>{const k=+e.dataset.s;if(k>s)e.classList.add('off');else if(k==s&&was==i){e.classList.add('off');e.offsetWidth;e.classList.remove('off');e.scrollIntoView({block:'nearest'})}});
+ was=i;
+ $('prev').disabled=!i&&!s;$('next').disabled=locked();$('next').textContent=x.last?'Von vorn':'Weiter';
+ document.querySelectorAll('#chs button').forEach((b,k)=>{const L=S.filter(z=>z.ch==CH[k]),f=S.indexOf(L[0]),tot=L.reduce((a,z)=>a+(z.n||1),0);let done=0;L.forEach((z,j)=>{done+=f+j<i?(z.n||1):f+j==i?s+1:0});b.style.setProperty('--p',done/tot*100+'%');b.classList.toggle('now',CH[k]==x.ch)});
+ try{sessionStorage.setItem('poker',JSON.stringify({i,s,ans}))}catch{}
+}
+const next=()=>{if(locked())return;if(s<(S[i].n||1)-1)s++;else if(i<S.length-1){i++;s=0}else{i=s=0;ans={}}draw()};
+const prev=()=>{if(s)s--;else if(i){i--;s=(S[i].n||1)-1}else return;draw()};
+$('next').onclick=next;$('prev').onclick=prev;
+$('chs').onclick=e=>{const b=e.target.closest('button');if(b){i=S.findIndex(x=>x.ch==CH[b.dataset.c]);s=0;draw()}};
+$('cheat').onclick=()=>$('dlg').showModal();$('dx').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+let tx=null,ty=0,swiped=0;
+$('main').addEventListener('touchstart',e=>{tx=e.touches.length==1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+$('main').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){swiped=Date.now();dx<0?next():prev()}else if(Math.abs(dy)>12)swiped=Date.now()});
+let wl;const wake=()=>{if(!wl||wl.released)navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{})};
+$('main').onclick=e=>{const a=e.target.closest('[data-a]');if(a){if(!a.disabled){ans[S[i].id]=+a.dataset.a;draw();$('next').focus({preventScroll:true});$('main').querySelector('.why')?.scrollIntoView({block:'nearest'})}return}
+ if(e.target.closest('[data-go]')||(Date.now()-swiped>500&&!S[i].q&&!S[i].last))next()};
+document.addEventListener('click',wake);
+document.addEventListener('keydown',e=>{if($('dlg').open)return;if(['ArrowRight','PageDown'].includes(e.key)||(e.key==' '&&!e.target.closest('button'))){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
+try{const o=JSON.parse(sessionStorage.getItem('poker'));if(o&&S[o.i]&&o.s<(S[o.i].n||1)){({i,s,ans}=o)}}catch{}
+if(location.hash=='#spickzettel'){i=S.length-1;s=0}
+draw();
+}
+</script></body></html>
